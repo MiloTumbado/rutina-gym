@@ -1,5 +1,5 @@
-const CACHE = 'adp-v1';
-const ASSETS = ['/', '/index.html', '/manifest.json'];
+const CACHE = 'adp-v2';
+const ASSETS = ['/rutina-gym/', '/rutina-gym/index.html', '/rutina-gym/manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -17,6 +17,6 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request).catch(() => caches.match('/index.html')))
+    caches.match(e.request).then(cached => cached || fetch(e.request).catch(() => caches.match('/rutina-gym/index.html')))
   );
 });
